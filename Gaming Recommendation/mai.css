@@ -1,0 +1,328 @@
+body {
+    margin: 0;
+    background-color: #265172;
+}
+/* For easy layout */
+.container1 {
+    display: grid;
+    grid-template-areas: 
+        "header header"
+        "recommendations recommendations"
+        "container2 container2"
+        "license license";
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto auto;
+}
+/* header and recommendation layouting */
+header {
+    grid-area: header;
+    background-image: url("Photo/background4.jpeg");
+    background-size: cover;
+    background-position: 50% 80%;
+    height: 40vh;
+}
+
+.recommendations {
+    grid-area: recommendations;
+    overflow: hidden;
+    padding: 20px 0;
+    height: 420px;
+    display: flex;
+    
+}
+/* Animation design*/
+.track {
+    display: flex;
+    gap: 10px;
+    animation: scrollLoop 20s linear infinite;
+    width: max-content;
+}
+
+@keyframes scrollLoop {
+    from {
+        transform: translatex(0);
+    }
+    to {
+        transform: translatex(-50%);
+    }
+}
+
+
+
+.recommendations:hover .track {
+    animation-play-state: paused;
+}
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.title {
+    color: white;
+    text-shadow: 2px 2px 4px #000000;
+    margin: auto;
+}
+.title1 {
+    font-size: 40px;
+    font-weight: bold;
+    color: white;
+    font-family: Fancy, Fraktur Bold;
+    text-shadow: 2px 2px 4px white;
+    text-decoration: none;
+    position: top;
+}
+/*Drop down functionality, design, and interactivity*/
+.menu {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.Backpack {
+    width: 60px;
+    cursor: pointer;
+}
+
+.dropdown-menu {
+    display: none;
+    list-style: none;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    width: 150px;
+}
+
+.dropdown-menu li {
+    margin: 10px 0;
+}
+
+.dropdown-menu li a {
+    text-decoration: none;
+    color: black;
+    
+}
+.dropdown-menu li a:hover {
+    background-color: aqua;
+    display: block;
+}
+
+.dropdown-menu.show {
+    display: block;
+}
+
+/*Recommendation designs*/
+.recommendations a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    text-decoration: none;
+    overflow: hidden;
+    clip-path: polygon(20% 0%, 100% 0%, 80% 100%, 0% 100%);
+    background-color: #00000033;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.4);
+    text-shadow: 2px 2px 4px   #000000;
+}
+
+.Action {
+    width: 220px;
+    background-image: url("Photo/Action.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+.Adventure {
+    width: 220px;
+    background-image: url("Photo/Adventure.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+.RPG {
+    width: 220px;
+    background-image: url("Photo/RPG.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+.Strategy {
+    width: 220px;
+    background-image: url("Photo/Strategy.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+.Sports {
+    width: 220px;
+    background-image: url("Photo/Sports.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+.Horror {
+    width: 220px;
+    background-image: url("Photo/Horror.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+.Stealth {
+    width: 220px;
+    background-image: url("Photo/Stealth.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+.Awards {
+    background-image: url("Photo/GoY.png");
+    width: 220px;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+
+/*Esport design and Interactivity*/
+.esport-link {
+    background-image: url("Photo/Csgo.png");
+    width: 320px;
+    height: 50px;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    transition: transform 1.3s;
+    border-radius: 20px;
+}
+.esport-lin {
+    background-image: url("Photo/LoL.png");
+    width: 320px;
+    height: 80px;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    transition: transform 1.3s;
+    border-radius: 20px;
+}
+.esport-li {
+    background-image: url("Photo/Valo.png");
+    width: 320px;
+    height: 100px;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    transition: transform 1.3s;
+    border-radius: 20px;
+}
+.esport {
+    padding: 20px 0;
+    display: flex;
+    color: rgb(35, 62, 87);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    flex-direction: column;
+    gap: 10px;
+    grid-area: esport;
+}
+.esport-link:hover, .esport-lin:hover, .esport-li:hover {
+    transform: scale(1.05);
+}
+.video-circle {
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.content {
+  grid-area: video-circle;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.content1 {
+  grid-area: content1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 24px;
+  text-shadow: 2px 2px 4px #000000;
+  margin-top: 10px;
+}
+.container2 {
+    grid-area: container2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: 
+    "video-circle esport"
+    "content1 esport";
+    background-color: #F5F0E9;
+    padding-top: 100px;
+    margin-top: 100px;
+}
+
+.esport a {
+    display: inline-flex;
+    color: white;
+    text-decoration: none;
+    padding: 30px;
+    overflow: hidden;
+    background-color: #00000033;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.4);
+    text-shadow: 2px 2px 4px   #000000;
+    margin: auto;
+}
+
+/*Footer Design*/
+
+.license {
+    grid-area: license;
+    background-color: #1b2f33; 
+    padding: 15px 0;
+    top: 500px;
+}
+
+.divider {
+  width: 20%;          
+  height: 1px;         
+  background-color: white;
+  margin: 40px auto;   
+  position: relative;
+  bottom: 90px;
+}
+.Sg1 {
+    text-align: center;
+    color: white;
+    position: relative;
+    bottom: 70px;
+}
+
+.license ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.license li a {
+    text-decoration: none;
+    color: white;
+    font-size: 14px;
+    bottom: 90px;
+    position: relative;
+}
+
+.license li a:hover {
+    text-decoration: underline;
+}
+
+.license img {
+    margin-left: 30px;
+}
